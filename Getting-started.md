@@ -10,3 +10,17 @@ On most OS, you can open a command/console window and type `arp -a`. That will s
 You can connect to the device using SSH
 
 The default login and password are: ubuntu 
+
+## Directory structure
+
+`/snaps/<snap name>/<snap version>`:
+
+The read-only application.
+
+`/var/lib/snaps/<snap name>/<snap version>`:
+
+System data directory (writeable).
+
+`$HOME/snaps/<snap name>/<snap version>`:
+
+User data directory (writeable).
