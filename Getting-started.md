@@ -1,0 +1,11 @@
+## Network
+
+Once the device has booted, you should be able to reach ownCloud by typing `owncloud.local` in your browser.
+That might not always work if you have more advanced network configuration at home or the office.
+One way to locate the device is to use your router. Many list all connected devices. The mac address starts with `b8:27`.
+On most OS, you can open a command/console window and type `arp -a`. That will show you a list of IP addresses and mac addresses, letting you easily identify the IP of your device.
+
+## Shell access
+
+You can connect to the device using SSH
+The default login and password are: ubuntu 
