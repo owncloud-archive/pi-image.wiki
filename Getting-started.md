@@ -8,4 +8,5 @@ On most OS, you can open a command/console window and type `arp -a`. That will s
 ## Shell access
 
 You can connect to the device using SSH
+
 The default login and password are: ubuntu 
