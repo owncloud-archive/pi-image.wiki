@@ -30,3 +30,11 @@ User data directory (writeable).
 occ is available via a special command
 
 `$ sudo owncloud.occ`
+
+Restarting MySQL
+
+`$ sudo service owncloud_mysql_<snap version> restart`
+
+Example:
+
+`$ sudo service owncloud_mysql_9.0.0ubuntu1 restart`
