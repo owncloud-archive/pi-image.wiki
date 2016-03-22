@@ -45,6 +45,13 @@ Currently available services:
 * mysql
 * mdns-publisher
 
-## Reading the logs
+## The logs
+
+The ownCloud log is located here:
+
+`/var/lib/snaps/owncloud.canonical/<snap version>/owncloud/data/owncloud.log`
+
+Monitoring
 
 `$ sudo tail -f /var/lib/snaps/owncloud.canonical/9.0.0ubuntu1/owncloud/data/owncloud.log`
+
