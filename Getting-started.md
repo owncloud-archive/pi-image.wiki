@@ -43,4 +43,4 @@ Currently available services:
 
 * apache
 * mysql
-* mdns
+* mdns-publisher
