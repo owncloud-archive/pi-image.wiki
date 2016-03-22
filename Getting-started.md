@@ -31,10 +31,16 @@ occ is available via a special command
 
 `$ sudo owncloud.occ`
 
-Restarting MySQL
+Restarting a service
 
-`$ sudo service owncloud_mysql_<snap version> restart`
+`$ sudo service owncloud_<service>_<snap version> restart`
 
 Example:
 
 `$ sudo service owncloud_mysql_9.0.0ubuntu1 restart`
+
+Currently available services:
+
+* apache
+* mysql
+* mdns
