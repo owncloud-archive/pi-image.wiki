@@ -44,3 +44,7 @@ Currently available services:
 * apache
 * mysql
 * mdns-publisher
+
+## Reading the logs
+
+`$ sudo tail -f /var/lib/snaps/owncloud.canonical/9.0.0ubuntu1/owncloud/data/owncloud.log`
