@@ -13,14 +13,20 @@ The default login and password are: ubuntu
 
 ## Directory structure
 
-`/snaps/<snap name>/<snap version>`:
+`/snaps/<snap name>/current`:
 
 The read-only application.
 
-`/var/lib/snaps/<snap name>/<snap version>`:
+`/var/lib/snaps/<snap name>/current`:
 
 System data directory (writeable).
 
-`$HOME/snaps/<snap name>/<snap version>`:
+`$HOME/snaps/<snap name>/current`:
 
 User data directory (writeable).
+
+## Useful commands
+
+occ is available via a special command
+
+`$ sudo owncloud.occ`
