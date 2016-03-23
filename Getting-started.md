@@ -31,6 +31,10 @@ occ is available via a special command
 
 `$ sudo owncloud.occ`
 
+Listing running services
+
+`$ sudo snappy service status`
+
 Restarting a service
 
 `$ sudo service owncloud_<service>_<snap version> restart`
