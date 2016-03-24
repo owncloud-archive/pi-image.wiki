@@ -2,6 +2,8 @@
 
 Once the device has booted, you should be able to reach ownCloud by typing `owncloud.local` in your browser. This generally works on Mac systems and Linux systems if avahi/bonjour is running. Windows supports it from Windows 10 onwards.  It also might not always work if you have more advanced network configuration at home or the office.
 
+Help is welcome in finding and suggesting tools that can help make this work more reliably.
+
 One way to locate the device is to use your router. Many list all connected devices. The mac address starts with `b8:27`.
 On most OS, you can open a command/console window and type `arp -a`. That will show you a list of IP addresses and mac addresses, letting you easily identify the IP of your device.
 
