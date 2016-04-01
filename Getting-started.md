@@ -15,17 +15,10 @@ You can connect to the device using SSH, the default login and password are: ubu
 
 ## Directory structure
 
-`/snaps/<snap name>/current`:
+* The read-only application: `/snaps/<snap name>/current`:
+* System data directory (writeable): `/var/lib/snaps/<snap name>/current`:
+* User data directory (writeable): `$HOME/snaps/<snap name>/current`:
 
-The read-only application.
-
-`/var/lib/snaps/<snap name>/current`:
-
-System data directory (writeable).
-
-`$HOME/snaps/<snap name>/current`:
-
-User data directory (writeable).
 
 ## Useful commands
 
