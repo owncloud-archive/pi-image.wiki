@@ -1,4 +1,6 @@
-This is for developers looking for ways to modify the ownCloud snap by compiling a new version. This is not for people looking for ways to configure their existing ownCloud snap.
+This is for developers looking for ways to modify the ownCloud snap by compiling a new version.
+
+This is not for people looking for ways to configure their existing ownCloud snap.
 
 ## Setup for Windows
 
