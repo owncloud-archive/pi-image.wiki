@@ -4,7 +4,7 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 
 ### Creating the VM
 
-1. Install VirtualBox
+1. Install [VirtualBox](http://www.oracle.com/technetwork/server-storage/virtualbox/downloads/index.html)
 1. Download the AMD64 image: http://people.canonical.com/~mvo/all-snaps/amd64-all-snap.img.xz
 1. Open "Command Prompt" 
 1. Convert the image to the VDI format using: `VBoxManage convertdd amd64-all-snap.img snappy.vdi --format VDI`
