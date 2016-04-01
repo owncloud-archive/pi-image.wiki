@@ -9,14 +9,15 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 1. Open "Command Prompt" and type `VBoxManage convertdd amd64-all-snap.img snappy.vdi --format VDI`
 1. Create a virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
 1. Create a NAT rule
-```
-SSH
-TCP
-Host IP: 127.0.0.1
-Host Port: 2222
-Guest IP: 10.0.2.15
-Guest Port: 22
-```
+	```
+	SSH
+	TCP
+	Host IP: 127.0.0.1
+	Host Port: 2222
+	Guest IP: 10.0.2.15
+	Guest Port: 22
+	```
+
 1. Start the VM
 1. Login via shell using ubuntu/ubuntu
 1. Update the distribution: `sudo snappy update`
