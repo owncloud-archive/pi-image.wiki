@@ -49,5 +49,5 @@ It will take a few minutes to compile the snap
 Open another terminal
 ```
 $ cd snaps/owncloud-snap
-$ sudo snappy install owncloud_9.0.0_armhf.snap
+$ sudo snappy install owncloud_9.0.0ubuntu1_amd64.snap
 ```
