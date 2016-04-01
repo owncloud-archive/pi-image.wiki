@@ -36,7 +36,7 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 ### Getting a working version
 
 ```
-$ $mkdir snaps
+$ mkdir snaps
 $ git clone -b rolling https://github.com/kyrofa/owncloud-snap.git
 $ cd owncloud-snap
 $ snapcraft
