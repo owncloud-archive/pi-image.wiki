@@ -26,4 +26,27 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 ### Setting up the environment
 1. Enable classic mode (apt tools, etc.): `$ sudo snappy enable-classic`
 1. Switch to classic: `$ sudo snappy shell classic`
-1. Install snapcraft, the tool used to build new snaps: `$ sudo apt-get install snapcraft`
+1. Install snapcraft, the tool used to build new snaps, git and go: `$ sudo apt-get install snapcraft git golang`
+1. Install git: `$ sudo apt-get install git`
+1. Install git: `$ sudo apt-get install git`
+
+## Working on the ownCloud image
+
+### Getting a working version
+
+```
+$ $mkdir snaps
+$ git clone -b rolling https://github.com/kyrofa/owncloud-snap.git
+$ cd owncloud-snap
+$ snapcraft
+```
+
+It will take a few minutes to compile the snap
+
+### Install your custom snap
+
+Open another terminal
+```
+$ cd snaps/owncloud-snap
+$ sudo snappy install owncloud_9.0.0_armhf.snap
+```
