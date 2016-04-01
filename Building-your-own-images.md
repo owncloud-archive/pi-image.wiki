@@ -23,7 +23,7 @@ This is not for people looking for ways to configure their existing ownCloud sna
 	```
 
 1. Start the VM
-1. Login via shell using ubuntu/ubuntu
+1. Start a SSH session to 127.0.0.1:2222 and login using ubuntu/ubuntu
 1. Resize the partition: `sudo resize2fs /dev/sda3 8G`
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
