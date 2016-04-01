@@ -11,3 +11,6 @@ List the currently installed snaps
 Update the current snaps
 
 `$ sudo snappy update`
+
+More commands here:
+https://developer.ubuntu.com/en/snappy/start/using-snappy/
