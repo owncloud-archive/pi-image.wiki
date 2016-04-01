@@ -24,6 +24,6 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 1. Reboot: `sudo snappy reboot`
 
 ### Setting up the environment
-1. Enable classic mode (apt tools, etc.): `$ snappy enable-classic`
-1. Switch to classic: `$ snappy shell classic`
+1. Enable classic mode (apt tools, etc.): `$ sudo snappy enable-classic`
+1. Switch to classic: `$ sudo snappy shell classic`
 1. Install snapcraft, the tool used to build new snaps: `$ sudo apt-get install snapcraft`
