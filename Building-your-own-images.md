@@ -8,8 +8,8 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 1. Download the AMD64 image: http://people.canonical.com/~mvo/all-snaps/amd64-all-snap.img.xz
 1. Open "Command Prompt" 
 1. Convert the image to the VDI format using: `VBoxManage convertdd amd64-all-snap.img snappy.vdi --format VDI`
-1. Grow the disk to make snaps can be built: `VBoxManage modifyhd snappy.vdi --resize 8000`
-1. Create a 8GB, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
+1. Grow the disk so that new snaps can be built: `VBoxManage modifyhd snappy.vdi --resize 8192`
+1. Create a 8GB RAM, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
 1. Create a NAT rule
 	```
 	SSH
@@ -22,7 +22,7 @@ This is for developers looking for ways to modify the ownCloud snap by compiling
 
 1. Start the VM
 1. Login via shell using ubuntu/ubuntu
-1. Resize the partition: `sudo resize2fs /dev/sda3 7.5G`
+1. Resize the partition: `sudo resize2fs /dev/sda3 8G`
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
 
