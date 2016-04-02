@@ -1,6 +1,6 @@
 This is for developers looking for ways to modify the ownCloud snap by compiling a new version. This is not for people looking for ways to configure their existing ownCloud snap.
 
-The world of Snappy is a brave new world - a very different environment to work in for a package or image developer. To help make it easier to navigate the Snappy world, this blog provides a basic introduction (and links to more) as well as a walk-through of the process of building a Snap and hacking a running one.
+The world of Snappy is a brave new world - a very different environment to work in for a package or image developer. To help make it easier to navigate the Snappy world, this article provides a basic introduction (and links to more) as well as a walk-through of the process of building a Snap and hacking a running one.
 
 ## The basics
 
@@ -8,11 +8,9 @@ Snappy Ubuntu Core provides a base OS on which applications (snaps) are mounted 
 
 In the following, we'll go over building a new Snap.
 
-### Get a Snappy system up and running
+## Creating a Snappy development environment
 
-#### Windows with a VM
-
-##### Creating the VM
+### Windows
 
 1. Install [VirtualBox](http://www.oracle.com/technetwork/server-storage/virtualbox/downloads/index.html)
 1. Download the AMD64 image: http://people.canonical.com/~mvo/all-snaps/amd64-all-snap.img.xz
@@ -36,144 +34,191 @@ In the following, we'll go over building a new Snap.
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
 
-#### Linux with a VM
+### Linux
+
 TODO
 
-#### the ownCloud Pi
-Just boot it up and ssh in with `ssh ubuntu@owncloud.local`
+### Pi
 
-### Building your own snap
+**Not recommended as you probably won't be able to compile many snaps due to the very limited amount of RAM available**
+
+1. Determine what the network address of your device is
+1. Start a SSH session using the device's address and login using ubuntu/ubuntu
+
+## Building your own snap
 
 Snaps aren't terribly hard to built and they are a great way to deploy and manage software. So how does building a Snap work?
 
-#### Overview
+### Overview
 
 It starts with creating a folder structure with the source you want to build and the snapcraft.yaml file. This file is a recipe which is used to generate the snap from the source and whatever else you want it to pull in. snapcraft will take care of as much of the background work like pulling in dependencies as possible. So 'anything' includes things like packages of course, but a snapcraft can take care of building from source just as well.
 
-#### Step 1: get snapcraft
+### Step 1: get snapcraft
 
-Enable the classic shell: `sudo snappy enable-classic snappy shell classic`
+Enable the classic shell:
 
-Install snapcraft: `sudo apt-get install snapcraft`
+```
+$ sudo snappy enable-classic snappy shell classic
+```
+
+Install snapcraft: 
+
+```
+$ sudo apt-get install snapcraft
+```
 
 #### Step 2: put the source app in
 
 Create a project directory and source directory
+
 ```
-mkdir awesome-app
-cd awesome-app 
-mkdir src
+$ mkdir awesome-app
+$ cd awesome-app 
+$ mkdir src
 ```
 
 Create a new file main.cpp with this content:
-	```
-	#include <iostream>
 
-	int main()
-	{
-		std::cout << "Hello, world!" << std::endl;
-		return 0;
-	}
-	```
-	Note that all the white space in the file has to be tabs, not spaces.
+```
+#include <iostream>
+
+int main()
+{
+	std::cout << "Hello, world!" << std::endl;
+	return 0;
+}
+```
+
+Note that all the white space in the file has to be tabs, not spaces.
 And a Makefile with this content:
-	```
-	all: foo
 
-	foo:
-			@g++ main.cpp -o foo
+```
+all: foo
 
-	install:
-			@mkdir -p $(DESTDIR)/bin
-			@cp foo $(DESTDIR)/bin/
+foo:
+		@g++ main.cpp -o foo
 
-	clean:
-			@rm foo
-	```
+install:
+		@mkdir -p $(DESTDIR)/bin
+		@cp foo $(DESTDIR)/bin/
 
-####Step 2b: optionally, build it to test
+clean:
+		@rm foo
+```
+
+### Step 2b: optionally, build it to test
+
 Install g++ and make to see if you can build main.cpp yourself:
-	```
-	sudo apt-get install g++ make
-	```
-Now build the C++ file:
-	```
-	make
-	```
-This should build the main.cpp and you get a 'foo' file you can execute which will tell you "Hello, world!".
-####Step 3: set up the snap
-Go to the initial build folder (parent of src); install golang and init a snap folder
-	```
-	cd ..
-	sudo apt-get install golang-go
-	snapcraft init
-	```
-This has created a very basic skeleton. Let's edit the snapcraft.yaml file:
-	```
-	name: foo
-	version: 1
-	summary: foo
-	description: foo
 
-	apps:
+```
+$ sudo apt-get install g++ make
+```
+
+Now build the C++ file:
+
+```
+$ make
+```
+
+This should build the main.cpp and you get a 'foo' file you can execute which will tell you "Hello, world!".
+
+### Step 3: set up the snap
+
+Go to the initial build folder (parent of src); install golang and init a snap folder
+
+```
+$ cd ..
+$ sudo apt-get install golang-go
+$ snapcraft init
+```
+
+This has created a very basic skeleton. Let's edit the snapcraft.yaml file:
+
+```
+name: foo
+version: 1
+summary: foo
+description: foo
+apps:
 	foo:
 		command: foo
 
-	parts:
-		foo:
-			plugin: make
-			source: src/
-			build-packages:
-			 - g++
-	```
-The crucial section here is the parts section. It tells snapcraft there's one component to the snap ```foo``` which has to be build using the plugin ```make``` and can be found in the folder ```src```; building will need ```g++```. Note that this folder can have any name - you could've called it ```foo``` as well.
+parts:
+	foo:
+		plugin: make
+		source: src/
+		build-packages:
+		 - g++
+```
+
+The crucial section here is the parts section. It tells snapcraft there's one component to the snap `foo` which has to be build using the plugin `make` and can be found in the folder `src`; building will need `g++`. Note that this folder can have any name - you could've called it `foo` as well.
 
 The 'apps' section will essentially export the 'foo' command outside of the snap to Ubuntu Core it will run on so users can execute it. It will run <strong>within</strong> the snap, though, isolated from everything else on the system.
 
 You can comment out things like the icon but feel free to experiment!
-####Step 4: build the snap
-	```
-	snapcraft pull
-	```
-This will have created a ```parts/foo/src``` folder where the source is now located, ready for building (in the form of a link. In case of source from, say, git, it will download it). If you get an error, remove the # signs with the comments in the snapcraft.yaml file.
-	```
-	snapcraft build
-	```
-This will have created a ```parts/foo/install/foo``` - the binary output of make.
-	```
-	snapcraft stage
-	```
-This will, if there are multiple parts, bring them into a common staging area. You will now have a ```stage/foo```.
-	```
-	snapcraft strip
-	```
-Will turn the staging area into a final directory ready to be snapped. It will have a new folder, ```snap/meta``` which includes metadata for the snap including icons and such.
-	```
-	snapcraft snap
-	```
+
+### Step 4: build the snap
+
+```
+$ snapcraft pull
+```
+
+This will have created a `parts/foo/src` folder where the source is now located, ready for building (in the form of a link. In case of source from, say, git, it will download it). If you get an error, remove the # signs with the comments in the snapcraft.yaml file.
+
+```
+$ snapcraft build
+```
+
+This will have created a `parts/foo/install/foo` - the binary output of make.
+
+```
+snapcraft stage
+```
+
+This will, if there are multiple parts, bring them into a common staging area. You will now have a `stage/foo`.
+
+```
+snapcraft strip
+```
+
+Will turn the staging area into a final directory ready to be snapped. It will have a new folder, `snap/meta` which includes metadata for the snap including icons and such.
+
+```
+snapcraft snap
+```
+
 To create the final snap.
-If you've made changes, run ```snapcraft clean``` to restart!
+If you've made changes, run `snapcraft clean` to restart!
 
-You don't actually have to go through all these steps by hand: running ```snapcraft``` will execute them automatically.
-####Step 5: install the snap
+You don't actually have to go through all these steps by hand: running `snapcraft` will execute them automatically.
+
+*Note: You can target specific plugins by adding the plugin's name at the end of the command: `snapcraft stage apache`*
+
+### Step 5: install the snap
+
 once done, you install the snap:
-	```
-	sudo snappy install foo_1_armhf.snap
-	```
-(this assumes you're building a snap on a raspberry pi - that's where the ```_armhf``` part comes from)
-If you've uploaded your snap to the snap store, you can just run:
-	```
-	sudo snappy install foo
-	```
-Now do a second login to your testing device - so make sure you're not in the ```clasic shell``` we were using to create the snaps.
 
-Just running foo.foo will work. Note that the first time, it creates the writable folders it needs, now and in the future and does that with the permissions of the user you first run it with. If you happen to use ```sudo```, for example, the next run will also need root capabilities! You can delete ```/home/ubuntu/snaps/foo.sideload``` (it will name this folder in the error) and run the app again. Or run ```sudo chown -R ubuntu:ubuntu /home/ubuntu/snaps``` to give your user the correct rights, which is what you'll need to do if the very first app you ran was executed with sudo - making the folder for the snaps itself requiring root rights.
+```
+sudo snappy install foo_1_armhf.snap
+```
+
+(this assumes you're building a snap on a raspberry pi - that's where the `_armhf` part comes from)
+If you've uploaded your snap to the snap store, you can just run:
+
+```
+sudo snappy install foo
+```
+
+Now do a second login to your testing device - so make sure you're not in the `classic shell` we were using to create the snaps.
+
+Just running foo.foo will work. Note that the first time, it creates the writable folders it needs, now and in the future and does that with the permissions of the user you first run it with. If you happen to use `sudo`, for example, the next run will also need root capabilities! You can delete `/home/ubuntu/snaps/foo.sideload` (it will name this folder in the error) and run the app again. Or run `sudo chown -R ubuntu:ubuntu /home/ubuntu/snaps` to give your user the correct rights, which is what you'll need to do if the very first app you ran was executed with sudo - making the folder for the snaps itself requiring root rights.
 
 At this point, you've created and installed your first snap and the basic principles should be clear! Let's do one more 'advanced' thing before we wrap up.
 
-If you now look in ```/snaps/bin``` you find the binary for your snap and you can execute it. This uses the ubuntu container launcher to run your binary and it contains environment variables you can modify, as (super) user.
+If you now look in `/snaps/bin` you find the binary for your snap and you can execute it. This uses the ubuntu container launcher to run your binary and it contains environment variables you can modify, as (super) user.
 
-####Step 1: add special files
+### Step 1: add special files
+
 ```
 	config:
 		plugin: copy
@@ -181,11 +226,12 @@ If you now look in ```/snaps/bin``` you find the binary for your snap and you ca
 			config1: config/1
 			config2: config/2
 ```
-Adding the above to your snapcraft.yaml will let you add arbitrary configuration files! Note that the first ```config:``` is arbitrary - you can name the sections however you want. The config files can be in the same folder as the yaml (in this case), or in a folder under it. On the right side, ```config/1``` tells snapcraft to put the file in that folder, relative to the root of the snap.
 
-You might want to run ```snapcraft clean``` before building a new snap, of course. Note that after installing it, there will be two snaps in ```/snaps/foo``` and the symlink to the command in /snaps/bin will still be the old one.
+Adding the above to your snapcraft.yaml will let you add arbitrary configuration files! Note that the first `config:` is arbitrary - you can name the sections however you want. The config files can be in the same folder as the yaml (in this case), or in a folder under it. On the right side, `config/1` tells snapcraft to put the file in that folder, relative to the root of the snap.
 
-Run ```snapcraft help plugins``` for a list of plugins and ```snapcraft help make``` to get info on a specific plugin and how to use it.
+You might want to run `snapcraft clean` before building a new snap, of course. Note that after installing it, there will be two snaps in `/snaps/foo` and the symlink to the command in /snaps/bin will still be the old one.
+
+Run `snapcraft help plugins` for a list of plugins and `snapcraft help make` to get info on a specific plugin and how to use it.
 
 ### 1:12:53
 
@@ -209,7 +255,7 @@ $ snapcraft
 
 It will take a few minutes to compile the snap
 
-### Install your custom snap
+### Sideload your custom snap
 
 Open another terminal
 ```
