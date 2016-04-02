@@ -1,5 +1,3 @@
-***please don't edit, a big change is WIP***
-
 This is for developers looking for ways to modify the ownCloud snap by compiling a new version. This is not for people looking for ways to configure their existing ownCloud snap.
 
 The world of Snappy is a brave new world - a very different environment to work in for a package or image developer. To help make it easier to navigate the Snappy world, this blog provides a basic introduction (and links to more) as well as a walk-through of the process of building a Snap and hacking a running one.
@@ -68,7 +66,30 @@ mkdir src
 ```
 
 Create a new file main.cpp with this content:
-`#include <iostream>int main() { std::cout << "Hello, world!" << std::endl; return 0; }</iostream> `Note that all the white space in the file has to be tabs, not spaces. And a Makefile with this content: `all: foo foo: @g++ main.cpp -o foo install: @mkdir -p $(DESTDIR)/bin @cp foo $(DESTDIR)/bin/ clean: @rm foo` Now there are two files in the 'source' folder: `main.cpp` and `Makefile`
+	```
+	#include <iostream>
+
+	int main()
+	{
+		std::cout << "Hello, world!" << std::endl;
+		return 0;
+	}
+	```
+	Note that all the white space in the file has to be tabs, not spaces.
+And a Makefile with this content:
+	```
+	all: foo
+
+	foo:
+			@g++ main.cpp -o foo
+
+	install:
+			@mkdir -p $(DESTDIR)/bin
+			@cp foo $(DESTDIR)/bin/
+
+	clean:
+			@rm foo
+	```
 
 ####Step 2b: optionally, build it to test
 Install g++ and make to see if you can build main.cpp yourself:
