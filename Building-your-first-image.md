@@ -172,19 +172,19 @@ $ snapcraft build
 This will have created a `parts/foo/install/foo` - the binary output of make.
 
 ```
-snapcraft stage
+$ snapcraft stage
 ```
 
 This will, if there are multiple parts, bring them into a common staging area. You will now have a `stage/foo`.
 
 ```
-snapcraft strip
+$ snapcraft strip
 ```
 
 Will turn the staging area into a final directory ready to be snapped. It will have a new folder, `snap/meta` which includes metadata for the snap including icons and such.
 
 ```
-snapcraft snap
+$ snapcraft snap
 ```
 
 To create the final snap.
