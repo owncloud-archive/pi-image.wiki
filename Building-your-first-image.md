@@ -1,3 +1,5 @@
+***please don't edit, a big change is WIP***
+
 This is for developers looking for ways to modify the ownCloud snap by compiling a new version.
 
 This is not for people looking for ways to configure their existing ownCloud snap.
