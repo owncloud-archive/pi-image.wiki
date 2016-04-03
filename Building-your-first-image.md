@@ -90,6 +90,17 @@ Enable the classic shell:
 
 ```
 $ sudo snappy enable-classic
+````
+
+NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:
+
+```
+sudo mount --bind /dev/pts /writable/classic/dev/pts
+```
+
+Then enter the classic shell:
+
+```
 $ snappy shell classic
 ```
 
