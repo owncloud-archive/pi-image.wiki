@@ -333,7 +333,8 @@ It will take a few minutes to compile the snap
 
 ### Sideload your custom snap
 
-Open another terminal
+Open another terminal or exit the classic environment
+
 ```
 $ cd snaps/owncloud-snap
 $ sudo snappy install owncloud_9.0.0ubuntu1_amd64.snap
