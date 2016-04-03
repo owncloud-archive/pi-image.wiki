@@ -24,18 +24,13 @@ In the following, we'll go over building a new Snap.
 1. Convert the image to the VDI format using: `VBoxManage convertdd amd64-all-snap.img snappy.vdi --format VDI`
 1. Grow the disk so that new snaps can be built: `VBoxManage modifyhd snappy.vdi --resize 10240`
 1. Create a 8GB RAM, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
-1. Create a NAT rule
+1. Under Network -> portforwarding, create the following NAT rule:
 	```
-	SSH
-	TCP
-	Host IP: 127.0.0.1
-	Host Port: 2222
-	Guest IP: 10.0.2.15
-	Guest Port: 22
+	SSH	TCP	Host IP: 127.0.0.1	Host Port: 2222	Guest IP: 10.0.2.15	Guest Port: 22
 	```
 
 1. Start the VM
-1. Start a SSH session to 127.0.0.1:2222 and login using ubuntu/ubuntu
+1. Start a SSH session to 127.0.0.1:2222 and login using ubuntu/ubuntu: `ssh -p 2222 ubuntu@127.0.0.1'
 1. Resize the partition: `sudo resize2fs /dev/sda3 10G`
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
