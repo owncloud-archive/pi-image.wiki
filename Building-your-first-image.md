@@ -118,6 +118,7 @@ Create a project directory and source directory
 $ mkdir awesome-app
 $ cd awesome-app 
 $ mkdir src
+$ cd src
 ```
 
 Create a new file `main.cpp` with this content:
@@ -132,22 +133,25 @@ int main()
 }
 ```
 
-Note that all the white space in the file has to be tabs, not spaces.
-And a `Makefile` with this content:
+Note that all the white space in in front of the words in the file has to be tabs, not spaces. You have to change this if you copy-paste from here. For those new to Linux command line work: `vi` starts the famous text editor. `i` lets you now edit the file. `Esc` then `:wq` to write the file and quit vi, type `:q!` instead if you made a mistake and don't want to save any of the changes you made.
+
+And now create a `Makefile` with this content:
 
 ```
 all: foo
 
 foo:
-		@g++ main.cpp -o foo
+	@g++ main.cpp -o foo
 
 install:
-		@mkdir -p $(DESTDIR)/bin
-		@cp foo $(DESTDIR)/bin/
+	@mkdir -p $(DESTDIR)/bin
+	@cp foo $(DESTDIR)/bin/
 
 clean:
-		@rm foo
+	@rm foo
 ```
+
+Here, too, make sure all whitespace in front of the `@` signs are tabs, not spaces.
 
 ### Step 2b: optionally, build it to test
 
@@ -163,7 +167,14 @@ Now build the C++ file:
 $ make
 ```
 
-This should build the main.cpp and you get a 'foo' file you can execute which will tell you "Hello, world!".
+This should build the main.cpp and you get a 'foo' file you can execute which will tell you "Hello, world!":
+
+```
+$ ls
+Makefile  foo  main.cpp  src
+$ ./foo
+Hello, world!
+```
 
 ### Step 3: set up the snap
 
@@ -194,11 +205,15 @@ parts:
 		 - g++
 ```
 
+This part you can copy-paste as-is: snapcraft.yaml files on't do well with tabs so you actually have to use spaces here!
+
 The crucial section here is the parts section. It tells snapcraft there's one component to the snap `foo` which has to be build using the plugin `make` and can be found in the folder `src`; building will need `g++`. Note that this folder can have any name - you could've called it `foo` as well.
 
 The 'apps' section will essentially export the 'foo' command outside of the snap to Ubuntu Core it will run on so users can execute it. It will run <strong>within</strong> the snap, though, isolated from everything else on the system.
 
 You can comment out things like the icon but feel free to experiment!
+
+NOTE: There seems to be a bug where the comments (sections preceded by a #) can't be behind uncommented stuff, so only on new lines. So remove the comments if you run into problems!
 
 ### Step 4: build the snap
 
@@ -239,17 +254,18 @@ You don't actually have to go through all these steps by hand: running `snapcraf
 
 ### Step 5: install the snap
 
-once done, you install the snap:
+once done, you can exit the classic shell and install the snap:
 
 ```
-sudo snappy install foo_1_armhf.snap
+$ exit
+$ sudo snappy install foo_1_armhf.snap
 ```
 
 (this assumes you're building a snap on a raspberry pi - that's where the `_armhf` part comes from)
 If you've uploaded your snap to the snap store, you can just run:
 
 ```
-sudo snappy install foo
+$ sudo snappy install foo
 ```
 
 Now do a second login to your testing device - so make sure you're not in the `classic shell` we were using to create the snaps.
