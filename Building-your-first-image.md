@@ -12,7 +12,7 @@ In the following, we'll go over building a new Snap.
 
 ### Requirements
 
-* 4GB RAM
+* 4GB RAM (more is better)
 * Multi-core processor
 * 8GB+ HD. You will need a minimum of 10GB of space to comfortably work on the ownCloud snap
 
