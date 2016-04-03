@@ -254,10 +254,11 @@ You don't actually have to go through all these steps by hand: running `snapcraf
 
 ### Step 5: install the snap
 
-once done, you can exit the classic shell and install the snap:
+once done, you can exit the classic shell, go into the project folder and install the snap:
 
 ```
 $ exit
+$ cd awesome-app
 $ sudo snappy install foo_1_armhf.snap
 ```
 
@@ -313,9 +314,17 @@ On top of the basic knowledge required to build a snap, you will need to underst
 
 ### Getting a working version
 
+Go classic and install git (remember [the bug under step 1](https://github.com/owncloud/pi-image/wiki/Building-your-first-image#step-1-get-snapcraft) if you get errors):
+
+```
+$ snappy shell classic
+$ sudo apt-get install git
+```
+
 ```
 $ mkdir snaps
-$ git clone -b rolling https://github.com/kyrofa/owncloud-snap.git
+$ cd snaps
+$ git clone -b master https://github.com/kyrofa/owncloud-snap.git
 $ cd owncloud-snap
 $ snapcraft
 ```
