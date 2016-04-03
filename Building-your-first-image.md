@@ -58,7 +58,8 @@ It starts with creating a folder structure with the source you want to build and
 Enable the classic shell:
 
 ```
-$ sudo snappy enable-classic snappy shell classic
+$ sudo snappy enable-classic
+$ snappy shell classic
 ```
 
 Install snapcraft: 
