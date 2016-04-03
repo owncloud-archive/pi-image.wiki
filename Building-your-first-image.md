@@ -50,7 +50,8 @@ In the following, we'll go over building a new Snap.
 1. Create a 8GB RAM, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
 1. Under Network -> portforwarding, create the following NAT rule:
 	```
-	SSH	TCP	Host IP: 127.0.0.1	Host Port: 2222	Guest IP: 10.0.2.15	Guest Port: 22
+	Name    Protocol     Host IP       Host Port    Guest IP      Guest Port
+	SSH     TCP          127.0.0.1     2222         10.0.2.15     22
 	```
 
 1. Start the VM
