@@ -10,13 +10,19 @@ In the following, we'll go over building a new Snap.
 
 ## Creating a Snappy development environment
 
+### Requirements
+
+* 4GB RAM
+* Multi-core processor
+* 8GB+ HD. You will need a minimum of 10GB of space to comfortably work on the ownCloud snap
+
 ### Windows
 
 1. Install [VirtualBox](http://www.oracle.com/technetwork/server-storage/virtualbox/downloads/index.html)
 1. Download the AMD64 image: http://people.canonical.com/~mvo/all-snaps/amd64-all-snap.img.xz
 1. Open "Command Prompt" 
 1. Convert the image to the VDI format using: `VBoxManage convertdd amd64-all-snap.img snappy.vdi --format VDI`
-1. Grow the disk so that new snaps can be built: `VBoxManage modifyhd snappy.vdi --resize 8192`
+1. Grow the disk so that new snaps can be built: `VBoxManage modifyhd snappy.vdi --resize 10240`
 1. Create a 8GB RAM, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
 1. Create a NAT rule
 	```
@@ -30,7 +36,7 @@ In the following, we'll go over building a new Snap.
 
 1. Start the VM
 1. Start a SSH session to 127.0.0.1:2222 and login using ubuntu/ubuntu
-1. Resize the partition: `sudo resize2fs /dev/sda3 8G`
+1. Resize the partition: `sudo resize2fs /dev/sda3 10G`
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
 
@@ -47,7 +53,15 @@ TODO
 
 ## Building your own snap
 
-Snaps aren't terribly hard to built and they are a great way to deploy and manage software. So how does building a Snap work?
+Snaps are a great way to deploy and manage software, but you will need to be familiar with the following technologies:
+
+* File system permissions
+* Bash scripting
+* Debian packaging
+* Python and or Go
+* Daemons 
+
+So how does building a Snap work?
 
 ### Overview
 
@@ -218,7 +232,7 @@ At this point, you've created and installed your first snap and the basic princi
 
 If you now look in `/snaps/bin` you find the binary for your snap and you can execute it. This uses the ubuntu container launcher to run your binary and it contains environment variables you can modify, as (super) user.
 
-### Step 1: add special files
+### Adding extra files
 
 ```
 	config:
@@ -241,9 +255,17 @@ Now you've learned the basics of the OS behind the ownCloud Pi Project:  Snappy 
 
 You can find the <a href="https://github.com/kyrofa/owncloud-snap">official Ubuntu ownCloud snap here</a>. If you've got changes you think will benefit ownCloud users on all platforms, that's where you make them. Meanwhile, specific optimizations for the ownCloud-on-Pi can go here and last but not least, we built images from the scripts <a href="https://github.com/owncloud/pi-image">in this repository</a>.
 
-Next up, we'll do a blog about how to get a change added to our snap repo! Look at these two pull requests to get an idea of the process: X, Y.
-
 ## Working on the ownCloud image
+
+On top of the basic knowledge required to build a snap, you will need to understand the following technologies
+
+* Unix sockets and pipes
+* Process forking
+* GCC compilation (Makefile, flags, linking, etc.)
+* Proxy
+* PHP
+* Apache
+* SQL
 
 ### Getting a working version
 
