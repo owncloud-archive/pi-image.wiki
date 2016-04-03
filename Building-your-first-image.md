@@ -65,7 +65,7 @@ So how does building a Snap work?
 
 ### Overview
 
-It starts with creating a folder structure with the source you want to build and the snapcraft.yaml file. This file is a recipe which is used to generate the snap from the source and whatever else you want it to pull in. snapcraft will take care of as much of the background work like pulling in dependencies as possible. So 'anything' includes things like packages of course, but a snapcraft can take care of building from source just as well.
+It starts with creating a folder structure with the source you want to build and the `snapcraft.yaml` file. This file is a recipe which is used to generate the snap from the source and whatever else you want it to pull in. snapcraft will take care of as much of the background work like pulling in dependencies as possible. So 'anything' includes things like packages of course, but a snapcraft can take care of building from source just as well.
 
 ### Step 1: get snapcraft
 
@@ -92,7 +92,7 @@ $ cd awesome-app
 $ mkdir src
 ```
 
-Create a new file main.cpp with this content:
+Create a new file `main.cpp` with this content:
 
 ```
 #include <iostream>
@@ -105,7 +105,7 @@ int main()
 ```
 
 Note that all the white space in the file has to be tabs, not spaces.
-And a Makefile with this content:
+And a `Makefile` with this content:
 
 ```
 all: foo
