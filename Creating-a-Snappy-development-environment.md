@@ -4,7 +4,7 @@
 * Multi-core processor
 * 8GB+ HD. You will need a minimum of 10GB of space to comfortably work on the ownCloud snap
 
-## Creating a development space in your OS
+## Installing a development environment
 
 ## Windows
 
@@ -57,10 +57,25 @@ Write guide without using a VM
 1. Determine what the network address of your device is
 1. Start a SSH session using the device's address and login using ubuntu/ubuntu
 
-## Installing basic tooling
+## Configuring your environment
+
+### Tooling
 
 ```
 $ sudo snappy enable-classic
 $ snappy shell classic
-$ sudo apt-get install git ccache golang-go python 
+$ sudo apt-get install git nano ccache golang-go python3
 ```
+
+### Configuring ccache
+
+This will greatly reduce the time it takes to build snaps
+
+```
+$ mkdir ~/ccachecompilers
+$ ln -s /usr/bin/ccache ~/ccachecompilers/gcc
+$ ln -s /usr/bin/ccache ~/ccachecompilers/g++
+echo 'export CC="${HOME}/ccachecompilers/gcc"' >> ~/.bashrc
+echo 'export CXX="${HOME}/ccachecompilers/g++"' >> ~/.bashrc
+```
+
