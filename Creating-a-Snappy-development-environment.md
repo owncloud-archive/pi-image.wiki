@@ -64,7 +64,7 @@ Write guide without using a VM
 ```
 $ sudo snappy enable-classic
 $ snappy shell classic
-$ sudo apt-get install git nano ccache golang-go python3
+$ sudo apt-get install git unzip nano ccache golang-go python3
 ```
 
 ### Configuring ccache
