@@ -19,7 +19,7 @@ On top of the basic knowledge required to build a snap, you will need to underst
 
 ### Getting a working version
 
-Switch to classic mode and install git (remember [the bug under step 1](https://github.com/owncloud/pi-image/wiki/Building-your-first-image#step-1-get-snapcraft) if you get errors):
+Switch to classic mode and install git (remember [the bug mentioned in the tutorial](https://github.com/owncloud/pi-image/wiki/Building-your-first-image#step-1-get-snapcraft) if you get errors):
 
 ```
 $ snappy shell classic
