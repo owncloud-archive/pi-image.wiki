@@ -28,15 +28,7 @@ It starts with creating a folder structure with the source you want to build and
 sudo mount --bind /dev/pts /writable/classic/dev/pts
 ```
 
-Enable the classic shell:
-
-```
-$ sudo snappy enable-classic
-````
-
-
-
-Then enter the classic shell:
+Enter the classic shell:
 
 ```
 $ snappy shell classic
@@ -51,6 +43,8 @@ $ sudo apt-get install snapcraft
 #### Step 2: put the source app in
 
 Create a project directory and source directory
+
+*Note: It's best practice to create your project in a folder which will contain all your snaps*
 
 ```
 $ mkdir awesome-app
@@ -249,9 +243,13 @@ You might want to run `snapcraft clean` before building a new snap, of course. N
 
 Run `snapcraft help plugins` for a list of plugins and `snapcraft help make` to get info on a specific plugin and how to use it.
 
-### 1:12:53
+<!--1:12:53-->
 
-<h2>Time to get to work</h2>
-Now you've learned the basics of the OS behind the ownCloud Pi Project:  Snappy Ubuntu Core. You can go in and modify your ownCloud; more importantly, you know how we make our snaps and how you could contribute to that! 
+## Time to get to work
+
+Now you've learned the basics of the OS behind the ownCloud Pi Project:  Snappy Ubuntu Core. You can go in and [modify your ownCloud](https://github.com/owncloud/pi-image/wiki/Building-your-first-ownCloud-snap); more importantly, you know how we make our snaps and how you could contribute to that! 
 
 You can find the <a href="https://github.com/kyrofa/owncloud-snap">official Ubuntu ownCloud snap here</a>. If you've got changes you think will benefit ownCloud users on all platforms, that's where you make them. Meanwhile, specific optimizations for the ownCloud-on-Pi can go here and last but not least, we built images from the scripts <a href="https://github.com/owncloud/pi-image">in this repository</a>.
+
+* If you want to practice some more, [here is another tutorial](https://developer.ubuntu.com/en/snappy/build-apps/your-first-snap/) on the Snappy website.
+* Curious about the snapcraft.yaml syntax? [There is a page for that](https://developer.ubuntu.com/en/snappy/build-apps/snapcraft-syntax/)
