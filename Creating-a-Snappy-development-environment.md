@@ -61,6 +61,12 @@ Write guide without using a VM
 
 ### Tooling
 
+*NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:*
+
+```
+$ sudo mount --bind /dev/pts /writable/classic/dev/pts
+```
+
 ```
 $ sudo snappy enable-classic
 $ snappy shell classic
