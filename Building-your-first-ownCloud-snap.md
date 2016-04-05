@@ -19,17 +19,29 @@ On top of the basic knowledge required to build a snap, you will need to underst
 
 ### Getting a working version
 
-Switch to classic mode and install git (remember [the bug mentioned in the tutorial](https://github.com/owncloud/pi-image/wiki/Building-your-first-image#step-1-get-snapcraft) if you get errors):
+*NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:*
+
+```
+sudo mount --bind /dev/pts /writable/classic/dev/pts
+```
+
+Switch to classic mode
 
 ```
 $ snappy shell classic
-$ sudo apt-get install git
 ```
+
+Retrieve the source code
 
 ```
 $ mkdir snaps
 $ cd snaps
 $ git clone -b master https://github.com/kyrofa/owncloud-snap.git
+```
+
+Create the snap
+
+```
 $ cd owncloud-snap
 $ snapcraft
 ```
@@ -38,9 +50,9 @@ It will take a few minutes to compile the snap
 
 ### Sideload your custom snap
 
-Open another terminal
+Open another terminal. You will lose your command history if switching back and forth between classic and snappy mode.
 
 ```
 $ cd snaps/owncloud-snap
-$ sudo snappy install owncloud_9.0.0ubuntu1_amd64.snap
+$ sudo snappy install <the name of the snap you've just created>
 ```
