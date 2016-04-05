@@ -1,10 +1,12 @@
-### Requirements
+## Requirements
 
 * 4GB RAM (more is better)
 * Multi-core processor
 * 8GB+ HD. You will need a minimum of 10GB of space to comfortably work on the ownCloud snap
 
-### Windows
+## Creating a development space in your OS
+
+## Windows
 
 1. Install [VirtualBox](http://www.oracle.com/technetwork/server-storage/virtualbox/downloads/index.html)
 1. Download the AMD64 image: http://people.canonical.com/~mvo/all-snaps/amd64-all-snap.img.xz
@@ -54,3 +56,11 @@ Write guide without using a VM
 
 1. Determine what the network address of your device is
 1. Start a SSH session using the device's address and login using ubuntu/ubuntu
+
+## Installing basic tooling
+
+```
+$ sudo snappy enable-classic
+$ snappy shell classic
+$ sudo apt-get install git ccache golang-go python 
+```
