@@ -1,4 +1,4 @@
-[[Home]]
+[Home](Welcome)
 
 * General
 	* [Getting Started](Getting-started)
