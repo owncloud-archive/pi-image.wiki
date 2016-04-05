@@ -14,7 +14,7 @@ Snaps are a great way to deploy and manage software, but you will need to be fam
 * Python and or Go
 * Daemons 
 
-So how does building a Snap work?
+## So how does building a Snap work?
 
 ### Overview
 
@@ -40,7 +40,7 @@ Install snapcraft:
 $ sudo apt-get install snapcraft
 ```
 
-#### Step 2: put the source app in
+### Step 2: put the source app in
 
 Create a project directory and source directory
 
