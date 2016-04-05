@@ -245,11 +245,14 @@ Run `snapcraft help plugins` for a list of plugins and `snapcraft help make` to 
 
 <!--1:12:53-->
 
+## More information
+
+* If you want to practice some more, [here is another tutorial](https://developer.ubuntu.com/en/snappy/build-apps/your-first-snap/) on the Snappy website.
+* Curious about the snapcraft.yaml syntax? [There is a page for that](https://developer.ubuntu.com/en/snappy/build-apps/snapcraft-syntax/)
+* Snapcraft "parts" got you intrigued? [Here is a detailed overview](https://developer.ubuntu.com/en/snappy/build-apps/snapcraft-parts/)
+
 ## Time to get to work
 
 Now you've learned the basics of the OS behind the ownCloud Pi Project:  Snappy Ubuntu Core. You can go in and [modify your ownCloud](https://github.com/owncloud/pi-image/wiki/Building-your-first-ownCloud-snap); more importantly, you know how we make our snaps and how you could contribute to that! 
 
 You can find the <a href="https://github.com/kyrofa/owncloud-snap">official Ubuntu ownCloud snap here</a>. If you've got changes you think will benefit ownCloud users on all platforms, that's where you make them. Meanwhile, specific optimizations for the ownCloud-on-Pi can go here and last but not least, we built images from the scripts <a href="https://github.com/owncloud/pi-image">in this repository</a>.
-
-* If you want to practice some more, [here is another tutorial](https://developer.ubuntu.com/en/snappy/build-apps/your-first-snap/) on the Snappy website.
-* Curious about the snapcraft.yaml syntax? [There is a page for that](https://developer.ubuntu.com/en/snappy/build-apps/snapcraft-syntax/)
