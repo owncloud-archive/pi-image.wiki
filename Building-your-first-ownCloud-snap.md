@@ -62,10 +62,10 @@ Write guide without using a VM
 
 ### Pi
 
-**Not recommended as you probably won't be able to compile many snaps due to the very limited amount of RAM available**
-
 1. Determine what the network address of your device is
 1. Start a SSH session using the device's address and login using ubuntu/ubuntu
+
+*Note: Due to the very limited amount of RAM available, you maybe not be able to compile bigger snaps such as the ownCloud snap*
 
 ## Building your own snap
 
