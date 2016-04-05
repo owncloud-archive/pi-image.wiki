@@ -26,12 +26,8 @@ In the following, we'll go over building a new Snap.
 1. Create a 8GB RAM, 4 core virtual machine in VirtualBox using the newly created snappy.vdi as the hard drive
 1. Create a NAT rule
 	```
-	SSH
-	TCP
-	Host IP: 127.0.0.1
-	Host Port: 2222
-	Guest IP: 10.0.2.15
-	Guest Port: 22
+	Name    Protocol     Host IP       Host Port    Guest IP      Guest Port
+	SSH     TCP          127.0.0.1     2222         10.0.2.15     22
 	```
 
 1. Start the VM
@@ -60,6 +56,9 @@ In the following, we'll go over building a new Snap.
 1. Update the distribution: `sudo snappy update`
 1. Reboot: `sudo snappy reboot`
 
+### TODO
+
+Write guide without using a VM
 
 ### Pi
 
@@ -86,17 +85,19 @@ It starts with creating a folder structure with the source you want to build and
 
 ### Step 1: get snapcraft
 
+*NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:*
+
+```
+sudo mount --bind /dev/pts /writable/classic/dev/pts
+```
+
 Enable the classic shell:
 
 ```
 $ sudo snappy enable-classic
 ````
 
-NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:
 
-```
-sudo mount --bind /dev/pts /writable/classic/dev/pts
-```
 
 Then enter the classic shell:
 
@@ -217,11 +218,17 @@ NOTE: There seems to be a bug where the comments (sections preceded by a #) can'
 
 ### Step 4: build the snap
 
+#### Fetching the files
+
+Each part is composed of one or more deb package, source archive, git clone,
+
 ```
 $ snapcraft pull
 ```
 
 This will have created a `parts/foo/src` folder where the source is now located, ready for building (in the form of a link. In case of source from, say, git, it will download it). If you get an error, remove the # signs with the comments in the snapcraft.yaml file.
+
+#### Compiling each "part"
 
 ```
 $ snapcraft build
@@ -229,11 +236,15 @@ $ snapcraft build
 
 This will have created a `parts/foo/install/foo` - the binary output of make.
 
+#### Staging the parts
+
 ```
 $ snapcraft stage
 ```
 
 This will, if there are multiple parts, bring them into a common staging area. You will now have a `stage/foo`.
+
+#### Stripping binaries
 
 ```
 $ snapcraft strip
@@ -241,20 +252,28 @@ $ snapcraft strip
 
 Will turn the staging area into a final directory ready to be snapped. It will have a new folder, `snap/meta` which includes metadata for the snap including icons and such.
 
+#### Creating the snap
+
 ```
 $ snapcraft snap
 ```
 
 To create the final snap.
-If you've made changes, run `snapcraft clean` to restart!
 
-You don't actually have to go through all these steps by hand: running `snapcraft` will execute them automatically.
+#### Making changes to a single part
+
+You don't need to rebuild everything after having made changes to a part.
+Simply run `snapcraft clean apache` and then `snapcraft` in order to build a new snap after having made changes to the apache part. `snapcraft` is smart enough to not rebuild parts which have been snapped already.
+
+#### Quickest way to build a snap
+
+You don't actually have to go through all these steps by hand: running `snapcraft` will execute all of them automatically.
 
 *Note: You can target specific plugins by adding the plugin's name at the end of the command: `snapcraft stage apache`*
 
 ### Step 5: install the snap
 
-once done, you can exit the classic shell, go into the project folder and install the snap:
+Once done, you can exit the classic shell, go into the project folder and install the snap:
 
 ```
 $ exit
