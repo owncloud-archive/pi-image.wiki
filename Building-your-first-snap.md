@@ -25,7 +25,7 @@ It starts with creating a folder structure with the source you want to build and
 *NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:*
 
 ```
-sudo mount --bind /dev/pts /writable/classic/dev/pts
+$ sudo mount --bind /dev/pts /writable/classic/dev/pts
 ```
 
 Enter the classic shell:
