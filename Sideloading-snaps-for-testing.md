@@ -1,4 +1,4 @@
-**BETA**
+**BETA instructions**
 
 1. Log in via SSH
 1. Go into classic mode to be able to download the new snap
