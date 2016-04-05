@@ -22,7 +22,7 @@ On top of the basic knowledge required to build a snap, you will need to underst
 *NOTE: There is a bug in Core right now which requires you to enter this command to make sudo work:*
 
 ```
-sudo mount --bind /dev/pts /writable/classic/dev/pts
+$ sudo mount --bind /dev/pts /writable/classic/dev/pts
 ```
 
 Switch to classic mode
