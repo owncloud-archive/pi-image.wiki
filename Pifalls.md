@@ -1,0 +1,1 @@
+When working on a single part, you may get an error message about conflicting folder content when reaching the staging stage. It's very likely that one of your dependencies has been updated while the the other part still contains references to the old packages. Just `snappy clean` the relevant parts.
