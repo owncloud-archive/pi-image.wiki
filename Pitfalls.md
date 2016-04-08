@@ -1,3 +1,7 @@
 When working on a single part, you may get an error message about conflicting folder content when reaching the staging stage. It's very likely that one of your dependencies has been updated while the the other part still contains references to the old packages. Just `snappy clean` the relevant parts.
 
 Only rely on Debian packages for libraries and compile all the parts you need. There are, of course, exceptions, but apps which have lots of libraries and configuration files won't be so potable when installed from pre-defined packages.
+
+If your daemon fails to be loaded it could be because:
+* It's not executable
+* It contains Windows EOL. Make sure you use LF
