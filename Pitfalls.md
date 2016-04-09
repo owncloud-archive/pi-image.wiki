@@ -13,3 +13,7 @@ If your daemon fails to be loaded it could be because:
 --
 
 It's not possible to check if your "staged" binaries are properly linked unless you use LD_LIBRARY_PATH
+
+--
+
+Do not strip `.la` files from the snap
