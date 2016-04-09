@@ -16,4 +16,4 @@ It's not possible to check if your "staged" binaries are properly linked unless 
 
 --
 
-Do not strip `.la` files from the snap
+Do not strip libtool's `.la` files from the snap
