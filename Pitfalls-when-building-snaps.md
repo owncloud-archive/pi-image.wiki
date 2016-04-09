@@ -2,7 +2,7 @@ When working on a single part, you may get an error message about conflicting fo
 
 --
 
-Only rely on Debian packages for libraries and compile all the parts you need. There are, of course, exceptions, but apps which have lots of libraries and configuration files won't be so potable when installed from pre-defined packages.
+Only rely on Debian packages for libraries and compile all the apps you want to include as parts. There are, of course, exceptions, but apps which have lots of libraries and configuration files won't be so portable when installed from pre-defined packages.
 
 --
 
