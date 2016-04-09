@@ -8,4 +8,4 @@
 	* [Setting up a dev environment](Creating-a-Snappy-development-environment)
 	* [Building your first snap](Building-your-first-snap)
 	* [Building your first ownCloud snap](Building-your-first-ownCloud-snap)
-	* [[Pitfalls]]
+	* [Pitfalls when building snaps](Pitfalls-when-building-snaps)
