@@ -17,3 +17,7 @@ It's not possible to check if your "staged" binaries are properly linked unless 
 --
 
 Do not strip libtool's `.la` files from the snap
+
+--
+
+**Always** clean (most) parts **before** switching branch
