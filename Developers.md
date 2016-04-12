@@ -1,0 +1,1 @@
+Please refer to [this wiki](https://github.com/owncloud/ubuntu-snap/wiki) for instructions on how to customise and work on the official ownCloud Snap for Ubuntu Snappy.
