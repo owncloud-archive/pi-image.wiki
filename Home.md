@@ -14,6 +14,7 @@ On top of the `core` component, there is an ownCloud "snap" which contains every
 * A/B filesystem
 * Snap packages
 * Allows rolling back to previous version
+* [More features](http://www.ubuntu.com/internet-of-things/features)
 
 ## Some info
 
