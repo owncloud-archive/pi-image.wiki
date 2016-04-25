@@ -9,6 +9,8 @@ Admins could either create the initial account or be shown the credentials on sc
 As ownCloud can be used in a lot of different scenarios, users should be offered a way to tune their setup.
 There is currently a debate as to how much flexibility should be offered to users when it comes to tuning the web server itself, but some config files for Apache and PHP will have to be made available to admins in order to be able to offer more features such as previews for media files.
 
+Access to the files is currently provided via SSH and SFTP
+
 ## Keep the data outside of the OS
 
 **Warning:** This is not implemented yet
