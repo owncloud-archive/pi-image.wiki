@@ -19,7 +19,9 @@ On top of the `core` component, there is an ownCloud "snap" which contains every
 ## Some info
 
 Core release: Rolling. Will become 16.04
+
 Branch: Stable
+
 ownCloud version: 9.0.0
 
 
