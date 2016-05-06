@@ -15,4 +15,4 @@ Access to the files is currently provided via SSH and SFTP
 
 **Warning:** This is not implemented yet
 
-The data folder should be on its own partition and mounted by the OS. That way users never lose their data when changing OS.
+The data folder, containing all the files, should be on its own partition and mounted by the OS. That way users never lose their data when changing OS.
