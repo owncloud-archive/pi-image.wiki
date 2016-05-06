@@ -1,4 +1,4 @@
-**Q: So Snappy allows me to easily roll back to a previous version in case I run into too many problems with a new version?**
+**Q: So, Snappy allows me to easily roll back to a previous version in case I run into too many problems with a new version?**
 
 A: It's a bit more complicated than that. While automatically rolling back an update in case of failure is fully supported, manually rolling back via console commands at a later time requires also restoring a backup created just before the update. Depending on the snap that you're using, this isn't possible unless you've set up some kind of automatic hourly backup solution.
 
