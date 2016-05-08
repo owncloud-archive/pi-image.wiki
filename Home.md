@@ -11,9 +11,9 @@ On top of the `core` component, there is an ownCloud "snap" which contains every
 ### Features
 
 * Automatic updates
-* A/B filesystem
-* Snap packages
-* Allows rolling back to previous version
+* Software delivered via Snap packages, including the OS itself
+* Snaps are confined as an additional security layer
+* Allows rolling back to previous version (with caveats)
 * [More features](http://www.ubuntu.com/internet-of-things/features)
 
 ## Some info
