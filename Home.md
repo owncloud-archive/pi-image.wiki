@@ -22,6 +22,6 @@ Core release: Rolling. Will become 16.04
 
 Branch: Stable
 
-ownCloud version: 9.0.0
+ownCloud version: 9.0.1
 
 
