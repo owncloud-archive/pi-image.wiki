@@ -8,6 +8,8 @@ The image is based on Ubuntu Snappy (Ubuntu Core), a stripped down version of Ub
 
 On top of the `core` component, there is an ownCloud "snap" which contains everything needed to run ownCloud (Apache, PHP, Redis, etc.)
 
+[Find the latest images here](http://people.canonical.com/~kyrofa/owncloud-pi/).
+
 ### Features
 
 * Automatic updates
